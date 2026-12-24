@@ -261,13 +261,15 @@
       " dan ingin konfirmasi pembayaran.";
     waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText);
 
-    form.hidden = true;
-    if (head) head.hidden = true;
     success.hidden = false;
-    scrollToShell();
-    try {
-      success.focus({ preventScroll: true });
-    } catch (e) {}
+    document.body.classList.add("modal-open");
+    var modalCard = success.querySelector(".reg-modal-card");
+    if (modalCard) {
+      modalCard.scrollTop = 0;
+      try {
+        modalCard.focus({ preventScroll: true });
+      } catch (e) {}
+    }
 
     trackPixel("Lead", {
       content_name: "SEJEDA BELAJAR - Speak to Impress",
@@ -320,15 +322,34 @@
     });
   }
 
+  function closeSuccessModal(resetForm) {
+    if (!success || success.hidden) return;
+    success.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (resetForm && form) {
+      form.reset();
+    }
+  }
+
+  if (success) {
+    success.querySelectorAll("[data-close-modal]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeSuccessModal(true);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !success.hidden) {
+        closeSuccessModal(true);
+      }
+    });
+  }
+
   if (againBtn) {
     againBtn.addEventListener("click", function () {
-      form.reset();
-      success.hidden = true;
-      form.hidden = false;
-      if (head) head.hidden = false;
+      closeSuccessModal(true);
       scrollToShell();
       var nama = document.getElementById("f-nama");
-      if (nama) window.setTimeout(function () { nama.focus({ preventScroll: true }); }, 400);
+      if (nama) window.setTimeout(function () { nama.focus({ preventScroll: true }); }, 350);
     });
   }
 

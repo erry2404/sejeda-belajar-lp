@@ -34,6 +34,43 @@
     <link rel="preload" href="assets/dina-portrait.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
     <!-- Meta Pixel: isi Pixel ID di bawah ini (angka dari Meta Events Manager). Kosong = pixel nonaktif. -->
+    
+    <div class="reg-modal" id="reg-success" role="dialog" aria-modal="true" aria-labelledby="reg-success-title" hidden>
+      <div class="reg-modal-backdrop" data-close-modal></div>
+      <div class="reg-modal-card" tabindex="-1">
+        <button class="reg-modal-close" type="button" id="reg-modal-close" aria-label="Tutup" data-close-modal>&times;</button>
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <h2 id="reg-success-title">Pendaftaran Berhasil Diterima!</h2>
+        <p class="success-lead">
+          Terima kasih, <strong id="s-nama">Bapak/Ibu</strong>. Email konfirmasi beserta detail pembayaran sedang dikirim ke
+          <strong id="s-email">email Anda</strong>. Jika belum terlihat di Inbox, mohon cek folder Spam/Promosi.
+        </p>
+
+        <div class="pay-box">
+          <p class="pay-title">Langkah berikutnya: transfer sesuai paket</p>
+          <p class="pay-paket">Paket: <strong id="s-paket">—</strong></p>
+          <p class="pay-nominal">Nominal transfer: <strong id="s-nominal">—</strong></p>
+          <div class="bank-box">
+            <p><strong>Bank BCA</strong></p>
+            <p>0373021099</p>
+            <p>a.n. Erry Kurniawati</p>
+            <button class="copy-btn" type="button" data-copy="0373021099">Salin nomor rekening</button>
+          </div>
+        </div>
+
+        <p class="success-note">Setelah transfer, kirim bukti pembayaran via WhatsApp agar kursi Anda langsung kami catat.</p>
+        <a
+          class="btn btn-wa"
+          id="wa-confirm"
+          href="https://wa.me/6281385301007?text=Halo%20SEJEDA%20BELAJAR%2C%20saya%20sudah%20mengisi%20form%20pendaftaran%20Public%20Training%20Speak%20to%20Impress%20(16%20Jan%202027)%20dan%20ingin%20konfirmasi%20pembayaran."
+          target="_blank"
+          rel="noopener noreferrer"
+          >Konfirmasi via WhatsApp</a
+        >
+        <button class="link-btn" type="button" id="reg-again">Daftar untuk peserta lain</button>
+      </div>
+    </div>
+
     <script>
       window.SEJEDA_META_PIXEL_ID = "";
       (function () {
@@ -426,38 +463,6 @@
               <button class="btn btn-gold reg-submit" id="reg-submit" type="submit">Kirim Pendaftaran</button>
               <p class="reg-note">Small class, maksimal 12 peserta · Sabtu, 16 Januari 2027 · Griya Sejeda, Bantul</p>
             </form>
-
-            <div class="reg-success" id="reg-success" tabindex="-1" hidden>
-              <div class="success-icon" aria-hidden="true">✓</div>
-              <h2>Pendaftaran Berhasil Diterima!</h2>
-              <p class="success-lead">
-                Terima kasih, <strong id="s-nama">Bapak/Ibu</strong>. Email konfirmasi beserta detail pembayaran sedang dikirim ke
-                <strong id="s-email">email Anda</strong>. Jika belum terlihat di Inbox, mohon cek folder Spam/Promosi.
-              </p>
-
-              <div class="pay-box">
-                <p class="pay-title">Langkah berikutnya: transfer sesuai paket</p>
-                <p class="pay-paket">Paket: <strong id="s-paket">—</strong></p>
-                <p class="pay-nominal">Nominal transfer: <strong id="s-nominal">—</strong></p>
-                <div class="bank-box">
-                  <p><strong>Bank BCA</strong></p>
-                  <p>0373021099</p>
-                  <p>a.n. Erry Kurniawati</p>
-                  <button class="copy-btn" type="button" data-copy="0373021099">Salin nomor rekening</button>
-                </div>
-              </div>
-
-              <p class="success-note">Setelah transfer, kirim bukti pembayaran via WhatsApp agar kursi Anda langsung kami catat.</p>
-              <a
-                class="btn btn-wa"
-                id="wa-confirm"
-                href="https://wa.me/6281385301007?text=Halo%20SEJEDA%20BELAJAR%2C%20saya%20sudah%20mengisi%20form%20pendaftaran%20Public%20Training%20Speak%20to%20Impress%20(16%20Jan%202027)%20dan%20ingin%20konfirmasi%20pembayaran."
-                target="_blank"
-                rel="noopener noreferrer"
-                >Konfirmasi via WhatsApp</a
-              >
-              <button class="link-btn" type="button" id="reg-again">Daftar untuk peserta lain</button>
-            </div>
           </div>
         </div>
       </section>
