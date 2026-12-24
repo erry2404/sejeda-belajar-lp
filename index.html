@@ -33,6 +33,32 @@
     <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/dina-portrait.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Meta Pixel: isi Pixel ID di bawah ini (angka dari Meta Events Manager). Kosong = pixel nonaktif. -->
+    <script>
+      window.SEJEDA_META_PIXEL_ID = "";
+      (function () {
+        var id = String(window.SEJEDA_META_PIXEL_ID || "").trim();
+        if (!id) return;
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", id);
+        fbq("track", "PageView");
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Loncat ke konten</a>
@@ -42,9 +68,7 @@
         <a class="brand" href="#atas">SEJEDA BELAJAR</a>
         <a
           class="btn btn-gold header-cta"
-          href="https://forms.gle/UrpW5qRsE2K52ppLA"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#daftar"
           >Daftar Sekarang</a
         >
       </div>
@@ -81,9 +105,7 @@
             <div class="hero-actions">
               <a
                 class="btn btn-gold"
-                href="https://forms.gle/UrpW5qRsE2K52ppLA"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#daftar"
                 >Daftar Sekarang</a
               >
               <a
@@ -285,9 +307,7 @@
               <div class="price-actions">
                 <a
                   class="btn btn-gold"
-                  href="https://forms.gle/UrpW5qRsE2K52ppLA"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#daftar" data-paket="early"
                   >Daftar Sekarang</a
                 >
               </div>
@@ -299,9 +319,7 @@
               <div class="price-actions">
                 <a
                   class="btn btn-gold"
-                  href="https://forms.gle/UrpW5qRsE2K52ppLA"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#daftar" data-paket="couple"
                   >Daftar Sekarang</a
                 >
               </div>
@@ -313,9 +331,7 @@
               <div class="price-actions">
                 <a
                   class="btn btn-gold"
-                  href="https://forms.gle/UrpW5qRsE2K52ppLA"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#daftar" data-paket="normal"
                   >Daftar Sekarang</a
                 >
               </div>
@@ -324,7 +340,129 @@
         </div>
       </section>
 
-      <section class="section" id="daftar">
+      <section class="section section-cream" id="daftar">
+        <div class="wrap">
+          <div class="reg-shell" id="form-daftar">
+            <div class="reg-head">
+              <p class="kicker">Pendaftaran</p>
+              <h2>Isi data pendaftaran Anda</h2>
+              <p class="lead">Cukup 1 menit. Setelah dikirim, email konfirmasi beserta info pembayaran otomatis masuk ke email Anda.</p>
+            </div>
+
+            <form
+              class="reg-form"
+              id="reg-form"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSdmRSHn8quMdemiNyfdR_L5MgIH6gv7_NyEgmokrG0rMrU1KA/formResponse"
+              method="POST"
+              novalidate
+            >
+              <div class="field">
+                <label for="f-nama">Nama Lengkap <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-nama" name="entry.421990606" type="text" autocomplete="name" placeholder="Nama lengkap Anda" required />
+                <p class="err" data-err-for="f-nama" hidden>Mohon isi nama lengkap Anda.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-wa">Nomor WhatsApp Aktif <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-wa" name="entry.965406696" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required />
+                <p class="err" data-err-for="f-wa" hidden>Mohon isi nomor WhatsApp yang aktif.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-email">Email Aktif <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="entry.66595838" type="email" inputmode="email" autocomplete="email" placeholder="email@contoh.com" required />
+                <p class="hint">Email konfirmasi &amp; info pembayaran akan dikirim ke alamat ini.</p>
+                <p class="err" data-err-for="f-email" hidden>Mohon isi alamat email yang valid.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-profesi">Profesi / Aktivitas Saat Ini <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-profesi" name="entry.1776795236" type="text" autocomplete="organization-title" placeholder="Contoh: Mahasiswa, Karyawan, Marketing" required />
+                <p class="err" data-err-for="f-profesi" hidden>Mohon isi profesi atau aktivitas Anda saat ini.</p>
+              </div>
+
+              <fieldset class="field paket-field">
+                <legend>Pilihan Paket Investasi <span class="req" aria-hidden="true">*</span></legend>
+                <div class="paket-options">
+                  <label class="paket-option" data-early-bird>
+                    <input type="radio" name="entry.57705296" value="Early Bird — Rp850.000/orang (s.d. 30 Des 2026)" required />
+                    <span class="paket-box">
+                      <strong>Early Bird</strong>
+                      <span>Rp850.000/orang · s.d. 30 Des 2026</span>
+                    </span>
+                  </label>
+                  <label class="paket-option">
+                    <input type="radio" name="entry.57705296" value="Couple / Duo — Rp1.650.000 untuk berdua" />
+                    <span class="paket-box">
+                      <strong>Couple / Duo</strong>
+                      <span>Rp1.650.000 untuk berdua</span>
+                    </span>
+                  </label>
+                  <label class="paket-option">
+                    <input type="radio" name="entry.57705296" value="Normal — Rp1.250.000/orang" />
+                    <span class="paket-box">
+                      <strong>Normal</strong>
+                      <span>Rp1.250.000/orang</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="err" data-err-for="paket" hidden>Mohon pilih salah satu paket.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="f-rekan">Jika memilih paket Couple/Duo, tulis Nama &amp; No. WA rekan Anda</label>
+                <input id="f-rekan" name="entry.1546916163" type="text" placeholder="Contoh: Sari — 0812xxxxxxx (opsional)" />
+              </div>
+
+              <div class="field">
+                <label for="f-tujuan">Kebutuhan / tujuan utama mengikuti kelas ini (misal: sidang skripsi/tesis, presentasi klien, BOD, dll.)</label>
+                <textarea id="f-tujuan" name="entry.1764948304" rows="3" placeholder="Ceritakan singkat kebutuhan Anda (opsional)"></textarea>
+              </div>
+
+              <input type="hidden" name="fvv" value="1" />
+              <input type="hidden" name="pageHistory" value="0" />
+
+              <p class="err form-err" id="form-err" hidden></p>
+              <button class="btn btn-gold reg-submit" id="reg-submit" type="submit">Kirim Pendaftaran</button>
+              <p class="reg-note">Small class, maksimal 12 peserta · Sabtu, 16 Januari 2027 · Griya Sejeda, Bantul</p>
+            </form>
+
+            <div class="reg-success" id="reg-success" tabindex="-1" hidden>
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h2>Pendaftaran Berhasil Diterima!</h2>
+              <p class="success-lead">
+                Terima kasih, <strong id="s-nama">Bapak/Ibu</strong>. Email konfirmasi beserta detail pembayaran sedang dikirim ke
+                <strong id="s-email">email Anda</strong>. Jika belum terlihat di Inbox, mohon cek folder Spam/Promosi.
+              </p>
+
+              <div class="pay-box">
+                <p class="pay-title">Langkah berikutnya: transfer sesuai paket</p>
+                <p class="pay-paket">Paket: <strong id="s-paket">—</strong></p>
+                <p class="pay-nominal">Nominal transfer: <strong id="s-nominal">—</strong></p>
+                <div class="bank-box">
+                  <p><strong>Bank BCA</strong></p>
+                  <p>0373021099</p>
+                  <p>a.n. Erry Kurniawati</p>
+                  <button class="copy-btn" type="button" data-copy="0373021099">Salin nomor rekening</button>
+                </div>
+              </div>
+
+              <p class="success-note">Setelah transfer, kirim bukti pembayaran via WhatsApp agar kursi Anda langsung kami catat.</p>
+              <a
+                class="btn btn-wa"
+                id="wa-confirm"
+                href="https://wa.me/6281385301007?text=Halo%20SEJEDA%20BELAJAR%2C%20saya%20sudah%20mengisi%20form%20pendaftaran%20Public%20Training%20Speak%20to%20Impress%20(16%20Jan%202027)%20dan%20ingin%20konfirmasi%20pembayaran."
+                target="_blank"
+                rel="noopener noreferrer"
+                >Konfirmasi via WhatsApp</a
+              >
+              <button class="link-btn" type="button" id="reg-again">Daftar untuk peserta lain</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="alur">
         <div class="wrap">
           <p class="kicker">Alur pendaftaran</p>
           <h2>Tiga langkah mengamankan kursi</h2>
@@ -332,8 +470,8 @@
           <div class="step-grid">
             <article class="step-card">
               <div class="num">1</div>
-              <h3>Isi Google Form</h3>
-              <p>Klik <strong>Daftar Sekarang</strong> dan isi formulir pendaftaran singkat.</p>
+              <h3>Isi formulir pendaftaran</h3>
+              <p>Klik <strong>Daftar Sekarang</strong> dan isi formulir pendaftaran singkat di halaman ini.</p>
             </article>
             <article class="step-card">
               <div class="num">2</div>
@@ -350,7 +488,7 @@
               <div class="num">3</div>
               <h3>Konfirmasi via WhatsApp</h3>
               <p>
-                Konfirmasi pembayaran lewat link WhatsApp di halaman akhir form, atau langsung ke
+                Konfirmasi pembayaran lewat tombol WhatsApp setelah formulir terkirim, atau langsung ke
                 <strong>081385301007</strong>, untuk mengamankan kursi.
               </p>
             </article>
@@ -376,7 +514,7 @@
             <details class="faq-item">
               <summary>Bagaimana cara mendaftar dan konfirmasi pembayaran?</summary>
               <p>
-                Klik Daftar Sekarang dan isi Google Form. Transfer sesuai paket ke Bank BCA 0373021099 a.n. Erry Kurniawati. Lalu konfirmasi pembayaran lewat link WhatsApp di halaman akhir form, atau ke 081385301007, untuk mengamankan kursi.
+                Klik Daftar Sekarang dan isi formulir pendaftaran di halaman ini. Transfer sesuai paket ke Bank BCA 0373021099 a.n. Erry Kurniawati. Lalu konfirmasi pembayaran lewat tombol WhatsApp setelah formulir terkirim, atau ke 081385301007, untuk mengamankan kursi.
               </p>
             </details>
             <details class="faq-item">
@@ -404,9 +542,7 @@
           <div class="final-actions" style="justify-content: center">
             <a
               class="btn btn-gold"
-              href="https://forms.gle/UrpW5qRsE2K52ppLA"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#daftar"
               >Daftar Sekarang</a
             >
             <a
@@ -437,9 +573,7 @@
       <span class="sticky-badge" data-sticky-badge>Early Bird</span>
       <a
         class="btn btn-gold"
-        href="https://forms.gle/UrpW5qRsE2K52ppLA"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#daftar"
         >Daftar Sekarang</a
       >
     </div>
