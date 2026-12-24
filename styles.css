@@ -73,7 +73,7 @@ body {
   color: var(--ink);
   background: var(--ivory);
   line-height: 1.6;
-  padding-bottom: calc(var(--sticky-h) + 64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 }
 
 img {
